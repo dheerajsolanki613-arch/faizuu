@@ -54,3 +54,10 @@ button.ghost{background:transparent;color:var(--champ);border:1px solid rgba(243
 
 .paper.imgmode{padding:0;white-space:normal;background:#fff8ef;line-height:0;max-height:calc(100dvh - 130px);border-radius:6px}
 .lettimg{display:block;width:100%;height:auto}
+
+/* video page (between envelope photos and locker) */
+#gal3{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;padding:0 0 22vh;background:linear-gradient(rgba(42,11,24,.5),rgba(42,11,24,.82));pointer-events:auto;-webkit-overflow-scrolling:touch}
+#sReel .bar{z-index:2}
+#sReel .bar button{box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#sReel .bar button.ghost{background:rgba(42,11,24,.7)}
+#vids video{max-height:76dvh;object-fit:contain;background:#000}

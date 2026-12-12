@@ -1,6 +1,7 @@
 # Faizuu - interactive birthday experience
 Open `index.html` in Chrome/Edge/Firefox (works from the file system; no build step, no dependencies).
 For a phone, host the folder anywhere static (GitHub Pages, Netlify) or run `python3 -m http.server` and open it on the same Wi-Fi.
+Video page (between envelope photos and locker): `REEL` in `content/config.js` (clips live in `media/reel/`).
 Edit `content/config.js` for the letter, photo list, captions, password and final message. Photos go in `photos/`.
 `reference/lily-original.html` is your untouched original. The lily geometry in `js/bg.js` is copied from it verbatim.
 

@@ -7,6 +7,8 @@ window.CONFIG = {
   LETTER_PICS: ['photos/b01.jpg','photos/b02.jpg','photos/b03.jpg'],
   // Gift-box gallery (shown after the gift opens). Types: 'image' or 'video'. Edit freely.
   GALLERY: [{type:'image',src:'media/g01.jpg'},{type:'image',src:'media/g02.jpg'},{type:'video',src:'media/g03.mp4'}],
+  // Video page shown between the envelope photos and the locker (in this order). Add or reorder clips freely.
+  REEL: ['media/reel/v01.mp4', 'media/reel/v02.mp4', 'media/reel/v03.mp4', 'media/reel/v04.mp4', 'media/reel/v05.mp4', 'media/reel/v06.mp4', 'media/reel/v07.mp4', 'media/reel/v08.mp4', 'media/reel/v09.mp4', 'media/reel/v10.mp4', 'media/reel/v11.mp4', 'media/reel/v12.mp4', 'media/reel/v13.mp4', 'media/reel/v14.mp4', 'media/reel/v15.mp4', 'media/reel/v16.mp4'],
   CAPTIONS: [],            // optional, same order as PHOTOS
   // Handwritten letter image shown in the locker instead of the typed letter. Set to '' to go back to the typed letter below.
   LETTER_IMAGE: 'media/letter.jpg',

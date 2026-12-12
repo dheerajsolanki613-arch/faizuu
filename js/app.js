@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), cv = $('gl');
-  const Sc = { env: Env, locker: Locker, letter: Locker, gift: Gift, gallery: Gift, epics: Env };
+  const Sc = { env: Env, locker: Locker, letter: Locker, gift: Gift, gallery: Gift, epics: Env, reel: Env };
   let bqOpen = false, stage = 'env', raf = 0, last = 0, lost = false, W = 0, H = 0;
   const layer = (id, on) => $(id).classList.toggle('on', on);
   const go = cb => { const f = $('fade'); f.classList.add('on'); setTimeout(() => { cb(); f.classList.remove('on'); }, 950); };
@@ -44,7 +44,26 @@
     });
     $('gal2').scrollTop = 0; layer('sEnv', false); stage = 'epics'; layer('sEPics', true);
   };
-  $('toLock').addEventListener('click', () => go(() => { Fx.stop(); layer('sEPics', false); stage = 'locker'; layer('sLock', true); }));
+  /* envelope photos -> video page -> locker */
+  let reelBuilt = false, reelMuted = true, io = null;
+  function buildReel() {
+    if (reelBuilt) return; reelBuilt = true; const box = $('vids'); box.textContent = '';
+    io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target; if (e.isIntersecting) { v.muted = reelMuted; v.play && v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } else v.pause();
+    }), { root: $('gal3'), threshold: .6 }) : null;
+    (CONFIG.REEL || []).forEach((src, i) => {
+      const f = document.createElement('figure'); f.className = 'p s' + (i % 4); f.style.animationDelay = (.2 + Math.min(i, 5) * .3) + 's';
+      const v = document.createElement('video'); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.controls = true; v.preload = 'metadata';
+      f.append(v); box.append(f); if (io) io.observe(v); else { v.autoplay = true; }
+    });
+  }
+  const reelVids = () => [...document.querySelectorAll('#vids video')];
+  $('snd').addEventListener('click', () => {
+    reelMuted = !reelMuted; reelVids().forEach(v => { v.muted = reelMuted; });
+    $('snd').innerHTML = reelMuted ? 'Sound off &#128263;' : 'Sound on &#128266;';
+  });
+  $('toReel').addEventListener('click', () => go(() => { buildReel(); $('gal3').scrollTop = 0; layer('sEPics', false); stage = 'reel'; layer('sReel', true); }));
+  $('toLock').addEventListener('click', () => go(() => { reelVids().forEach(v => v.pause()); Fx.stop(); layer('sReel', false); stage = 'locker'; layer('sLock', true); }));
   $('pf').addEventListener('submit', e => {
     e.preventDefault(); if (Locker.busy) return; const pw = $('pw'), msg = $('msg');
     if (Pwd.check(pw.value)) { Locker.busy = true; pw.blur(); msg.textContent = ''; layer('sLock', false); Locker.unlock(); }
